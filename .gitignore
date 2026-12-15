@@ -1,0 +1,19 @@
+# Build output from Cargo. No leading slash, so this also matches
+# every target/ folder in the repo (rust/, advent-of-code/2026/,
+# rust/the-book/ch14-cargo-workspaces/, ...)
+target/
+
+# Backup files left behind by older versions of rustfmt
+**/*.rs.bk
+
+# Output from compiling directly with `rustc` (e.g. `rustc main.rs` in chapter 1)
+*.exe
+*.pdb
+
+# Note: Cargo.lock is intentionally NOT ignored. These are binary
+# crates, so committing it keeps builds reproducible.
+
+# Advent of Code puzzle inputs and puzzle text. The AoC author asks
+# that neither be shared publicly, so they stay local only.
+advent-of-code/*/inputs/
+advent-of-code/*/puzzles/

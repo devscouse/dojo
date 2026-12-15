@@ -1,0 +1,4 @@
+[workspace]
+members = ["the-book/*"]
+exclude = []
+resolver = "3"
