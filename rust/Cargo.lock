@@ -20,6 +20,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch03-common-concepts"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-understanding-ownership"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
