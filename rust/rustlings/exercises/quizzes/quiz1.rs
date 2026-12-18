@@ -12,6 +12,14 @@
 // the quantity bought.
 // fn calculate_price_of_apples(???) -> ??? { ??? }
 
+fn calculate_price_of_apples(n: u32) -> u32 {
+    let mut price_per_apple: u32 = 2;
+    if n > 40 {
+        price_per_apple = 1;
+    }
+    n * price_per_apple
+}
+
 fn main() {
     // You can optionally experiment here.
 }
