@@ -1,0 +1,7 @@
+[package]
+name = "ch06-enums-pattern-matching"
+version = "0.1.0"
+edition = "2024"
+default-run = "ch06-enums-pattern-matching"
+
+[dependencies]
