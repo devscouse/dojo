@@ -35,6 +35,12 @@ enum Message {
     ChangeColor(i32, i32, i32),
 }
 
+// You can also define methods on enums just like with structs
+
+impl Message {
+    fn call(&self) {}
+}
+
 fn main() {
     // We can creae instances of variants like this:
     let _ipfour = IpAddrKind::V4;
@@ -48,6 +54,18 @@ fn main() {
     let _msg = Message::Move { x: 1, y: 2 };
     let _msg = Message::Write(String::from("hello world"));
     let _msg = Message::ChangeColor(0, 0, 0);
+
+    // The standard library defines an enum Option, which encodes the very
+    // common scenario where a value could be something or could be nothing. As
+    // Rust does not have nulls the Option type allows us to represent that some
+    // data is currently missing or invalid. The Option<T> enum is so useful its
+    // even scoped by default so you don't need to import it.
+    //
+    // The <T> syntax will be discussed in greater detail later, but for now it
+    // is a generic type parameter.
+    let _num = Some(5);
+    let _num: Option<i32> = Some(5);
+    let _num: Option<i32> = None;
 }
 
 // All enum values are off the same enum type so we can define a function that just expects the

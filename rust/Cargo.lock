@@ -36,6 +36,14 @@ name = "ch06-enums-pattern-matching"
 version = "0.1.0"
 
 [[package]]
+name = "ch07-packages-crates-modules"
+version = "0.1.0"
+
+[[package]]
+name = "ch08-common-collections"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
