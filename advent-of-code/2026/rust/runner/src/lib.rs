@@ -86,6 +86,7 @@ fn get_answer_path(day_code: &str, config: &RunConfig) -> PathBuf {
 
 
 pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str) -> String) -> Result<(), Box<dyn Error>> {
+    env_logger::init();
     let args: Vec<String> = env::args().collect();
     let config = RunConfig::from_cli_args(&args)?;
 
@@ -104,7 +105,8 @@ pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str
     let mut durations: Vec<u128> = Vec::new();
     let mut result = "ERROR".to_string();
 
-    for _ in 0..10 {
+    for i in 0..10 {
+        println!("\nStarting run {i}");
         let start = time::Instant::now();
         result = func(&input);
         let elapsed = start.elapsed();
