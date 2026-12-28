@@ -1,6 +1,7 @@
 use std::error::Error;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
+use std::time; 
 
 #[derive(Debug)]
 enum RunPart {
@@ -83,6 +84,7 @@ fn get_answer_path(day_code: &str, config: &RunConfig) -> PathBuf {
         .join(fname)
 }
 
+
 pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str) -> String) -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = env::args().collect();
     let config = RunConfig::from_cli_args(&args)?;
@@ -98,8 +100,19 @@ pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str
         RunPart::One => part_one_fn,
         RunPart::Two => part_two_fn,
     };
-    let result = func(&input);
-    println!("Answer is {result}");
+
+    let mut durations: Vec<u128> = Vec::new();
+    let mut result = "ERROR".to_string();
+
+    for _ in 0..10 {
+        let start = time::Instant::now();
+        result = func(&input);
+        let elapsed = start.elapsed();
+        durations.push(elapsed.as_millis());
+    }
+    
+    let average_ms: f64 = durations.iter().sum::<u128>() as f64 / durations.len() as f64;
+    println!("Answer is {result} (took {average_ms:.2} ms on average)");
 
     let answer_path = get_answer_path(day_code, &config);
     if answer_path.exists() {
