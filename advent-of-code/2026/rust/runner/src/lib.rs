@@ -1,7 +1,7 @@
 use std::error::Error;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
-use std::time; 
+use std::time::{self, Duration}; 
 
 #[derive(Debug)]
 enum RunPart {
@@ -102,7 +102,7 @@ pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str
         RunPart::Two => part_two_fn,
     };
 
-    let mut durations: Vec<u128> = Vec::new();
+    let mut durations: Vec<Duration> = Vec::new();
     let mut result = "ERROR".to_string();
 
     for i in 0..10 {
@@ -110,11 +110,11 @@ pub fn run(day_code: &str, part_one_fn: fn(&str) -> String, part_two_fn: fn(&str
         let start = time::Instant::now();
         result = func(&input);
         let elapsed = start.elapsed();
-        durations.push(elapsed.as_millis());
+        durations.push(elapsed);
     }
     
-    let average_ms: f64 = durations.iter().sum::<u128>() as f64 / durations.len() as f64;
-    println!("Answer is {result} (took {average_ms:.2} ms on average)");
+    let average_ms = durations.iter().sum::<Duration>() / durations.len() as u32;
+    println!("Answer is {result} (took {average_ms:.2?} ms on average)");
 
     let answer_path = get_answer_path(day_code, &config);
     if answer_path.exists() {

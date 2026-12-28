@@ -88,50 +88,42 @@ fn part_one(input: &str) -> String {
 //
 // In case there are no r positions left in the pattern, we would want to go to
 // violet next. This means we are essentially working backwards through our
-// pattern list (my assumption for now).
+// pattern list.
+//
+// If we take a case of all reds in the pattern. We know the distance travelled
+// will be 6n
+//
+// If there were all reds and one violet then the distance would be 6n - 1 (due
+// to the one step back we needed to make).
+//
+// Therefore the distance travelled is 6n - m, where m is the distance between
+// red and the lowest non-red position, in the case of all reds this is 0, in
+// the case of red and violet, this is 1, and in the case of reds and oranges,
+// it would be 5.
+
 fn part_two(input: &str) -> String {
     if input.is_empty() {
         panic!("Expected a non empty string");
     }
-    let mut waypoint_counts: HashMap<Waypoint, u32> = HashMap::new();
-    for char in input.chars() {
-        if char.is_whitespace() {
-            continue;
-        }
+    let n = input.trim().len();
+    let mut waypoint_present: [bool; Waypoint::COUNT as usize] = [false; Waypoint::COUNT as usize];
+
+    for char in input.trim().chars() {
         let waypoint = Waypoint::from_char(char);
-        let count = waypoint_counts.entry(waypoint).or_insert(0);
-        *count += 1;
+        waypoint_present[waypoint.init_position() as usize] = true;
     }
-    debug!("Waypoint counts: {waypoint_counts:.?}");
-
-    let mut current_waypoint = &Waypoint::Red;
-    let mut current_pos = 0;
-    while !waypoint_counts.is_empty() {
-        let mut current_waypoint_pos = current_waypoint.init_position();
-        loop {
-            let waypoint = &Waypoint::ALL[current_waypoint_pos as usize];
-            let Some(count) = waypoint_counts.get(waypoint) else {
-                if current_waypoint_pos == 0 {
-                    current_waypoint_pos = Waypoint::COUNT - 1;
-                } else {
-                    current_waypoint_pos -= 1;
-                }
-                continue;
-            };
-
-            debug!("Choosing {waypoint:?} as the next waypoint, will consume {count}");
-            
-            // For the first waypoint we move the same way as part one
-            current_pos = get_index_of_next_waypoint(current_pos, waypoint);
-
-            // For all remaining, we know it will be a movement of 6 for each one
-            current_pos += (count - 1) * Waypoint::COUNT;
-            waypoint_counts.remove(waypoint);
-            current_waypoint = waypoint;
+    debug!("Waypoints present: {waypoint_present:.?}");
+    
+    let mut m = 0;
+    for (i, present) in waypoint_present.iter().enumerate().skip(1) {
+        if *present {
+            m = Waypoint::COUNT as usize - i;
             break;
         }
     }
-    current_pos.to_string()
+    let distance = (Waypoint::COUNT as usize * n) - m;
+    debug!("Distance 6 * {n} - {m} = {distance}");
+    distance.to_string()
 }
 
 fn main() {
