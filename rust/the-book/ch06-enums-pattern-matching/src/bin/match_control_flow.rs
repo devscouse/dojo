@@ -27,7 +27,7 @@ fn value_in_cents(coin: Coin) -> u8 {
     // In some cases we want to match only a select number of patterns and then
     // use common code for the remaining options, in this case the final pattern,
     // either named or unnamed (using the _ placeholder), will be a catch all for
-    // all other possible patterns.
+    // all other possible pattern.
     match coin {
         Coin::Penny => 1,
         Coin::Nickel => 5,

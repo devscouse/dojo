@@ -17,3 +17,4 @@ target/
 # that neither be shared publicly, so they stay local only.
 advent-of-code/*/inputs/
 advent-of-code/*/puzzles/
+advent-of-code/*/answers/
